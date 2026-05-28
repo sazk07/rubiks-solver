@@ -1,27 +1,27 @@
 import kociemba
 import json
 
+# read values from notation.json
+with open("notation.json", "r") as f:
+    content: dict[str, str] = json.load(f)
+
+# The center sticker of each face defines its color in Kociemba notation
 center_colors = {
-    "U": "g",
-    "R": "y",
-    "F": "o",
-    "D": "r",
-    "L": "w",
-    "B": "b",
+    content["U5"]: "U",
+    content["R5"]: "R",
+    content["F5"]: "F",
+    content["D5"]: "D",
+    content["L5"]: "L",
+    content["B5"]: "B",
 }
 
-# read values from notation.json
-# if value matches value in center_colors, write key string of center_colors as value to key in kociemba_notation.json that corresponds to key in notation.json
-
+# Map each sticker to its face letter
 kociemba_content: dict[str, str] = {}
-with open("notation.json", "r") as f:
-    with open("kociemba_notation.json", "w") as kocfile:
-        content: dict[str, str] = json.load(f)
-        for ky, val in content.items():
-            for ccky, ccval in center_colors.items():
-                if val == ccval:
-                    kociemba_content[ky] = ccky
-        json.dump(kociemba_content, kocfile)
+for ky, val in content.items():
+    kociemba_content[ky] = center_colors[val]
+
+with open("kociemba_notation.json", "w") as kocfile:
+    json.dump(kociemba_content, kocfile)
 
 
 def convert_to_str() -> str:
@@ -30,7 +30,6 @@ def convert_to_str() -> str:
     notation: str = ""
     for val in content.values():
         notation += val
-    print(notation)
     return notation
 
 
